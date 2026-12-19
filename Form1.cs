@@ -43,6 +43,10 @@ namespace SwimV6Launcher
                 }
                 ChangePortName(portName);
             }
+            else 
+            {
+                DisableOnline();
+            }
             if (checkBoxParaMode.Checked)
             {
                 EnableParaMode();
@@ -90,6 +94,15 @@ namespace SwimV6Launcher
             xml.Root.Element("Online")
                     .Element("UseFlg")
                     .Value = "1";
+            xml.Save(configPath);
+        }
+        static void DisableOnline()
+        {
+            XDocument xml = XDocument.Load(configPath);
+            // Online Å® UseFlg Ç 0 Ç…ïœçX
+            xml.Root.Element("Online")
+                    .Element("UseFlg")
+                    .Value = "0";
             xml.Save(configPath);
         }
         static void ChangeServer(string newHost, string password)
